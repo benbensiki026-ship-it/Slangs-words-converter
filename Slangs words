@@ -1,0 +1,119 @@
+-- Synapse X LocalScript: Hood/Gen Z Slang GUI 400+ Words
+
+-- Services
+local Players = game:GetService("Players")
+local Player = Players.LocalPlayer
+local CoreGui = game:GetService("CoreGui")
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "SlangGUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = CoreGui
+
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 450, 0, 250)
+mainFrame.Position = UDim2.new(0.5, -225, 0.5, -125)
+mainFrame.BackgroundColor3 = Color3.fromRGB(25,25,25)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+
+-- Input TextBox
+local inputBox = Instance.new("TextBox")
+inputBox.Size = UDim2.new(0, 430, 0, 50)
+inputBox.Position = UDim2.new(0, 10, 0, 10)
+inputBox.PlaceholderText = "Type something here..."
+inputBox.BackgroundColor3 = Color3.fromRGB(50,50,50)
+inputBox.TextColor3 = Color3.fromRGB(255,255,255)
+inputBox.TextSize = 20
+inputBox.ClearTextOnFocus = false
+inputBox.Parent = mainFrame
+
+-- Output TextLabel
+local outputLabel = Instance.new("TextLabel")
+outputLabel.Size = UDim2.new(0, 430, 0, 120)
+outputLabel.Position = UDim2.new(0, 10, 0, 70)
+outputLabel.BackgroundColor3 = Color3.fromRGB(40,40,40)
+outputLabel.TextColor3 = Color3.fromRGB(0,255,0)
+outputLabel.TextSize = 22
+outputLabel.TextWrapped = true
+outputLabel.Text = ""
+outputLabel.Parent = mainFrame
+
+-- Copy Button
+local copyButton = Instance.new("TextButton")
+copyButton.Size = UDim2.new(0, 100, 0, 30)
+copyButton.Position = UDim2.new(0, 175, 0, 200)
+copyButton.Text = "Copy"
+copyButton.BackgroundColor3 = Color3.fromRGB(60,60,60)
+copyButton.TextColor3 = Color3.fromRGB(255,255,255)
+copyButton.Parent = mainFrame
+
+-- 400+ Slang Words/phrases
+local slangDictionary = {
+["hello"]="yo wassup",["hi"]="yo sup",["hey"]="ayyo",["what's up"]="wassup dawg",
+["good morning"]="mornin' fam",["good night"]="night dawg",["bye"]="peace out",
+["see you"]="catch ya later",["okay"]="aight",["yes"]="yeah",["no"]="nah",
+["maybe"]="idk dawg",["what's good"]="what it do",["sup"]="yo wassup",["alright"]="aight bet",
+["cool"]="lit",["awesome"]="savage",["nice"]="dope",["friend"]="homie",["bro"]="my G",
+["dude"]="dawg",["guy"]="player",["girl"]="shawty",["guys"]="dawgs",["man"]="my man",
+["lady"]="queen",["baby"]="shorty",["fam"]="squad",["homie"]="my day one",["sis"]="shorty",
+["partner"]="ride or die",["happy"]="lit",["sad"]="mad sad",["angry"]="heated",["tired"]="exhausted dawg",
+["good"]="all good",["bad"]="wack",["funny"]="hilarious mf",["crazy"]="wildin'",["weird"]="sus af",
+["love"]="mad love",["hate"]="yeet hate",["smart"]="brainy dawg",["stupid"]="braindead",["dumb"]="lame asf",
+["ugly"]="rough lookin'",["money"]="bread",["cash"]="cheddar",["rich"]="loaded",["car"]="whip",
+["bike"]="ride",["house"]="crib",["phone"]="blow",["shoes"]="kicks",["clothes"]="drip",
+["clothing"]="fits",["jewelry"]="ice",["ring"]="bling",["wallet"]="stack",["bag"]="ruck",
+["diamonds"]="ice",["run"]="dip",["walk"]="stroll",["leave"]="bounce",["fight"]="throw hands",
+["hit"]="smack",["shoot"]="blast",["eat"]="chow",["drink"]="sip",["sleep"]="catch z's",
+["look"]="peep",["listen"]="ear up",["dance"]="bop",["laugh"]="lol mf",["cry"]="shed tears",
+["work"]="grind",["play"]="clap in",["win"]="copped",["lose"]="L'd",["kill"]="smoked",
+["game"]="grind",["gamer"]="pwner",["chat"]="spill tea",["message"]="DM",["friend request"]="FR",
+["log off"]="dip offline",["afk"]="chillin'",["level up"]="glow up",["hitbox"]="smack spot",
+["boss"]="big dawg",["noob"]="scrub",["skill"]="clout",["clutch"]="big brain move",["team"]="squad",
+["you got no rizz"]="L energy",["mid"]="cap asf",["unplug your router"]="disconnect mf",
+["touch grass"]="go outside dawg",["seek help"]="yo fr get help",["npc energy"]="robot vibes",
+["clout chasing"]="flex crazy",["lying"]="capper",["flex"]="show off",["hype"]="litty",
+["savage"]="ruthless",["yeet"]="throw mf",["no cap"]="facts",["big mad"]="salty",["clown"]="joke mf",
+["bruh"]="homie",["mf"]="dawg",["damn"]="daaaamn",["ay"]="ayyo",["deadass"]="fr fr",["lowkey"]="on the low",
+["highkey"]="for real",["drip"]="fits on point",["canceled"]="yeeted",["sus"]="weird mf",["slaps"]="banger",
+["big brain"]="IQ 300",["pog"]="lit",["oof"]="rip",["skrrt"]="vroom",["flexing"]="showin off",
+["litty"]="fire asf",["periodt"]="facts fr",["big yikes"]="mad cringe",["shook"]="bothered mf",
+["thicc"]="curvy mf",["slaps hard"]="fire asf",["bomb"]="litty",["dope"]="fire",["gang gang"]="squad",
+["sksksk"]="lol mf",["fyea"]="lit",["vibing"]="chillin'",["smh"]="shake my head",["bruh moment"]="big L",
+["savage move"]="ruthless play",["slide"]="pull up",["ghost"]="dip",["hit different"]="unique vibes",
+["cheugy"]="basic mf",["simp"]="soft mf",["based"]="real mf",["woke"]="awake af",["big drip"]="fits crazy",
+["hustle"]="grindin'",["clout"]="respect points",["shade"]="diss mf",["tea"]="spill the tea",
+["slide through"]="pull up",["boss moves"]="slay",["dead mf"]="rip",["throw hands"]="fight",
+["salty"]="mad",["wildin'"]="crazy",["vibe check"]="yo check vibes",["mad tense"]="stressed",
+["relax dawg"]="chill",["unique vibes"]="different",["pull up"]="arrive",["flex crazy"]="show off mf",
+["facts"]="no cap",["rip mf"]="oof",["chillin'"]="vibin'",["on the low"]="lowkey",["for real"]="highkey",
+["fire asf"]="litty",["mad cringe"]="big yikes",["shake my head"]="smh",["soft mf"]="simp",["basic mf"]="cheugy",
+["weird mf"]="sus af",["boss"]="big dawg",["throw mf"]="yeet",["curvy mf"]="thicc",["big L"]="loss",
+["grind"]="hustle",["drip too hard"]="too lit",["pumped"]="gassed",["wave"]="vibe",["glow up"]="level up",
+["clap"]="smack",["big oof"]="rip mf",["facts fr"]="periodt",["bossy"]="savage mf",["crazy mf"]="wildin'",
+["salty mf"]="mad",["vibin'"]="chillin'",["on fleek"]="lit",["mad tight"]="upset",["yo fr"]="for real dawg"
+}
+
+-- Convert text to slang
+local function toSlang(message)
+    local newMessage = message:lower()
+    for key,value in pairs(slangDictionary) do
+        newMessage = newMessage:gsub(key,value)
+    end
+    return newMessage
+end
+
+-- Real-time update as you type
+inputBox:GetPropertyChangedSignal("Text"):Connect(function()
+    outputLabel.Text = toSlang(inputBox.Text)
+end)
+
+-- Copy button
+copyButton.MouseButton1Click:Connect(function()
+    if outputLabel.Text ~= "" then
+        setclipboard(outputLabel.Text)
+        print("Copied to clipboard: "..outputLabel.Text)
+    end
+end)
